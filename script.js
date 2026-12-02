@@ -1,33 +1,56 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-// This is Sibling Structure
-const parent = React.createElement(
-  "div",
-  { id: "parent" },
-  React.createElement("div", { id: "child" }, [
-    React.createElement("h1", { key: "heading1" }, "I am h1 1"),
-    React.createElement("h1", { key: "heading2" }, "I am h1 2"),
-  ]),
+//React.createElement => Object => HTMLElement(render)
+
+const heading = React.createElement("h1", { id: "heading" }, "Namaste react");
+
+//JSX -- JSX is not HTML in JS.(HTML like syntax)--More like XML
+//JSX -- transpiled before it reaches the JS Engine. -- PARCEL -- Babel
+
+//JSX => Babel Transpiles it to -> React.createElement => ReactElement -> Object => HTMLElement(render)
+// const jsxHeading = <h1 id="heading">Welcome to Namaste React!!</h1>;
+
+//React Component
+//Class Based Component -- OLD WAY
+//Functional Component -- NEW WAY
+
+//React Functional Component -- A JS Function return React Element.
+// const HeadingComponent = () => {
+//   return <h1 className="heading">Namaste React Functional Component</h1>;
+// };
+
+//Component Composition
+
+const elem = <span>React Element</span>;
+
+const Title = () => (
+  <h1 id="heading" className="heading">
+    Welcome to Namaste React!!
+  </h1>
 );
 
-//This is Tree Structure in React
-// const parent = React.createElement(
-//   "div",
-//   { id: "parent" },
-//   React.createElement(
-//     "div",
-//     { id: "child" },
-//     React.createElement("h1", {}, "I'm an H1 Tag"),
-//   ),
-// );
+// const data = api.getData();
 
-// const heading = React.createElement(
-//   "h1",
-//   { id: "heading", xyz: "abc" },
-//   "Hello World From React 2",
-// );
+// {Javascript code} --- i can run js code inside react component
+
+//JSX automatically sanitize my data if i call it in React Functional Component. no one can attack on my jsx
+
+//react is readable because we use JSX
+
+const HeadingComponent = () => (
+  <div id="container">
+    {Title()}
+    <Title />
+    <Title></Title>
+    <h1 className="heading">Namaste React Functional Component</h1>
+  </div>
+);
+
+//HeadingComponent === HeadingComponent2 (Both are same)
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-root.render(parent);
+// root.render(jsxHeading); //This is the way react element rendered ...
+
+root.render(<HeadingComponent />); //This is how the react functional component is rendered...
