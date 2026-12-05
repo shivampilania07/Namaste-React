@@ -1,6 +1,9 @@
 import { LOGO_URL } from "../utils/constant";
+import { use, useState } from "react";
 
 const Header = () => {
+  const [btnNameReact, setBtnNameReact] = useState("Login");
+
   return (
     <div className="header">
       <div>
@@ -12,6 +15,14 @@ const Header = () => {
           <li>About Us</li>
           <li>Contact</li>
           <li>Cart</li>
+          <button
+            className="login"
+            onClick={() => {
+              setBtnNameReact("Logout");
+            }}
+          >
+            {btnNameReact}
+          </button>
         </ul>
       </div>
     </div>

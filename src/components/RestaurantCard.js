@@ -3,15 +3,18 @@ import { CDN_URL } from "../utils/constant";
 const RestaurantCard = (props) => {
   const { resData } = props;
 
-  const { cloudinaryImageId, name, rating, cuisine, costForTwo, deliveryTime } =
-    resData.data;
+  const { name, cuisines, avgRating, cloudinaryImageId } = resData.info;
+
+  const imageUrl =
+    "https://media-assets.swiggy.com/swiggy/image/upload/" + cloudinaryImageId;
 
   return (
     <div className="res-card">
-      <img className="res-logo" src={CDN_URL} />
-      <h4>{name}</h4>
-      <h4>{cuisine.join(", ")}</h4>
-      <h4>{rating}</h4>
+      <img src={imageUrl} alt={name} />
+
+      <h3>{name}</h3>
+      <h4>{cuisines.join(", ")}</h4>
+      <h4>{avgRating} stars</h4>
     </div>
   );
 };
