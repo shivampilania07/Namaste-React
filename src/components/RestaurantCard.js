@@ -9,10 +9,10 @@ const RestaurantCard = (props) => {
     "https://media-assets.swiggy.com/swiggy/image/upload/" + cloudinaryImageId;
 
   return (
-    <div className="res-card">
-      <img src={imageUrl} alt={name} />
+    <div className="m-4 p-4 w-[250px] rounded-lg bg-green-400 hover:bg-amber-300">
+      <img className="border rounded-lg" src={imageUrl} alt={name} />
 
-      <h3>{name}</h3>
+      <h3 className="font-bold py-2 text-lg">{name}</h3>
       <h4>{cuisines.join(", ")}</h4>
       <h4>{avgRating} stars</h4>
     </div>

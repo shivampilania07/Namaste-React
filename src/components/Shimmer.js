@@ -1,14 +1,13 @@
 const Shimmer = () => {
   return (
-    <div className="shimmer-container">
+    <div className="flex flex-wrap gap-4">
       {Array(10)
         .fill("")
         .map((_, index) => (
-          <div className="shimmer-card" key={index}>
-            <div className="shimmer-image"></div>
-            <div className="shimmer-line"></div>
-            <div className="shimmer-line"></div>
-          </div>
+          <div
+            className="w-64 h-64 bg-gray-200 animate-pulse rounded-lg"
+            key={index}
+          ></div>
         ))}
     </div>
   );
