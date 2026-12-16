@@ -1,7 +1,8 @@
 import { LOGO_URL } from "../utils/constant";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
 
 const Header = () => {
   const [btnNameReact, setBtnNameReact] = useState("Login");
@@ -16,8 +17,10 @@ const Header = () => {
     // console.log("useEffect called");
   }, [btnNameReact]);
 
+  const { loggedInUser } = useContext(UserContext);
+
   return (
-    <div className="flex justify-between bg-pink-100 shadow-lg sm:bg-amber-200 lg:bg-green-400">
+    <div className="flex justify-between bg-pink-100 shadow-lg sm:bg-amber-200 lg:bg-green-200">
       <div>
         <img className="w-60" src={LOGO_URL} />
       </div>
@@ -36,7 +39,7 @@ const Header = () => {
           <li className="px-4">
             <Link to="/grocery">Grocery</Link>
           </li>
-          <li className="px-4">Cart</li>
+          <li className="px-4 font-bold">{loggedInUser}</li>
           <button
             className="px-4"
             onClick={() => {

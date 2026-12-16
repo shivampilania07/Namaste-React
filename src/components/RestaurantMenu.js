@@ -2,11 +2,15 @@ import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
 import { MENU_API_URL } from "../utils/constant";
 import useRestaurantMenu from "../utils/useRestaurantMenu";
+import RestaurantCategory from "./RestaurantCategory";
+import { useState } from "react";
 
 const RestaurantMenu = () => {
   const { resId } = useParams();
 
   const resInfo = useRestaurantMenu(resId); //Create Custom Hooks
+
+  const { showIndex, setShowIndex } = useState(0);
 
   if (resInfo === null) {
     return <Shimmer />;
@@ -33,13 +37,14 @@ const RestaurantMenu = () => {
       <h3>{sla?.deliveryTime} minutes</h3>
       <h3>{costForTwo}</h3>
       <h3>Menu</h3>
-      <ul>
-        {menuCards.map((category) =>
-          category.card.card.itemCards?.map((item) => (
-            <li key={item.card.info.id}>{item.card.info.name}</li>
-          )),
-        )}
-      </ul>
+      {categories.map((category, index) => (
+        <RestaurantCategory
+          key={category?.card?.card.title}
+          data={category?.card?.card}
+          showItems={index === 1 ? true : false}
+          setShowIndex={() => setShowIndex(index)}
+        />
+      ))}
     </div>
   );
 };
