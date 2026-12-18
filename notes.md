@@ -78,3 +78,12 @@ Header
 (Normal JS Utility Function)
 -- useState() - superpowerful state variables in react
 -- useEffect() -
+
+# React ToolKit
+
+- Install Libraries (@reduxjs/toolkit and @react-redux)
+- Build our Store
+- Connect Store to app
+- Create a cartSlice
+- Dispatch an action
+- Selector

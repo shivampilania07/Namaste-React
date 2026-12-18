@@ -3,6 +3,7 @@ import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 
 const Header = () => {
   const [btnNameReact, setBtnNameReact] = useState("Login");
@@ -18,6 +19,9 @@ const Header = () => {
   }, [btnNameReact]);
 
   const { loggedInUser } = useContext(UserContext);
+
+  //Subscribing to the store using a Selector
+  const cartItems = useSelector((store) => store.cart.items);
 
   return (
     <div className="flex justify-between bg-pink-100 shadow-lg sm:bg-amber-200 lg:bg-green-200">
@@ -38,6 +42,9 @@ const Header = () => {
           </li>
           <li className="px-4">
             <Link to="/grocery">Grocery</Link>
+          </li>
+          <li className="px-4 font-bold">
+            <Link to="/cart">Cart ({cartItems.length} items)</Link>
           </li>
           <li className="px-4 font-bold">{loggedInUser}</li>
           <button
