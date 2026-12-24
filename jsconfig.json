@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "checkJs": true,
+    "types": ["jest", "@testing-library/jest-dom"]
+  },
+  "exclude": ["node_modules", "dist"]
+}

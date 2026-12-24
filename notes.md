@@ -87,3 +87,17 @@ Header
 - Create a cartSlice
 - Dispatch an action
 - Selector
+
+# Testing Setting in our app
+
+- Install React Testing Library
+- Install Jest
+- Install Babel Dependencies
+- Configure Babel
+- Configure Parcel Config file to disable Bable default transpilation
+- Jest Configuration
+- Jest npx jest --init
+- Install jsdom library
+- Install @babel/preset-react - to make JSX work in test case
+- Include @babel/preset-react inside my babel config
+- npm i -D @testing-library/jest-dom
